@@ -10,9 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
+  <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
   <main class="app-shell">
     <header class="site-header">
       <a class="brand" href="./" aria-label="Florece, inicio">
@@ -141,6 +142,19 @@
           </div>
           <span class="preview-live"><span></span> Vista previa</span>
         </div>
+
+        <section class="decorations-panel" aria-labelledby="decorations-heading">
+          <div class="decorations-heading">
+            <div>
+              <p class="step-label">PERSONALIZA TU DISEÑO</p>
+              <h3 id="decorations-heading">Adornos</h3>
+            </div>
+            <button class="clear-decorations" id="clear-decorations" type="button" disabled>Quitar todos</button>
+          </div>
+          <p class="decorations-hint">Haz clic en un adorno o arrástralo sobre la carta.</p>
+          <div class="decoration-palette" id="decoration-palette" aria-label="Adornos de esta categoría"></div>
+          <p class="decoration-status" id="decoration-status" role="status" aria-live="polite"></p>
+        </section>
 
         <article class="gift-card theme-crema" id="gift-card" aria-label="Vista previa de tu carta">
           <span class="card-sparkle sparkle-one" aria-hidden="true">✳</span>
