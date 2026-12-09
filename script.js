@@ -34,7 +34,21 @@ const CATEGORIES = {
     recipient: "Alguien especial",
     message: "Que esta Navidad te regale momentos bonitos, mucha paz y todo el cariño que mereces.",
     background: "bosque",
-    elementoCentral: { tipo: "icono", emoji: "🎄" },
+    elementoCentral: { tipo: "motivos" },
+    tituloSelector: "Elige de 3 a 10 detalles navideños",
+    ayudaSelector: "Escoge tus adornos favoritos para decorar la carta",
+    opcionesVisuales: [
+      { id: "reno", label: "Reno", emoji: "🦌" },
+      { id: "arbol", label: "Árbol", emoji: "🎄" },
+      { id: "regalo", label: "Regalo", emoji: "🎁" },
+      { id: "estrella", label: "Estrella", emoji: "⭐" },
+      { id: "copo", label: "Copo de nieve", emoji: "❄️" },
+      { id: "campana", label: "Campana", emoji: "🔔" },
+      { id: "baston", label: "Bastón dulce", emoji: "🍬" },
+      { id: "corona", label: "Corona", emoji: "🌿" },
+      { id: "calcetin", label: "Calcetín", emoji: "🧦" },
+      { id: "vela", label: "Vela", emoji: "🕯️" },
+    ],
     theme: {
       primary: "#244536",
       background: "#dfe7d8",
@@ -61,7 +75,21 @@ const CATEGORIES = {
     recipient: "Alguien especial",
     message: "¡Feliz cumpleaños! Espero que tu día esté lleno de alegría, sorpresas bonitas y mucho cariño.",
     background: "atardecer",
-    elementoCentral: { tipo: "icono", emoji: "🎂" },
+    elementoCentral: { tipo: "motivos" },
+    tituloSelector: "Elige de 3 a 10 detalles de cumpleaños",
+    ayudaSelector: "Combina globos, dulces y adornos de fiesta",
+    opcionesVisuales: [
+      { id: "globo", label: "Globo", emoji: "🎈" },
+      { id: "pastel", label: "Pastel", emoji: "🎂" },
+      { id: "confeti", label: "Confeti", emoji: "🎊" },
+      { id: "vela", label: "Vela", emoji: "🕯️" },
+      { id: "regalo", label: "Regalo", emoji: "🎁" },
+      { id: "gorro", label: "Gorro de fiesta", emoji: "🥳" },
+      { id: "cupcake", label: "Cupcake", emoji: "🧁" },
+      { id: "serpentina", label: "Serpentina", emoji: "🎉" },
+      { id: "estrella", label: "Estrella", emoji: "⭐" },
+      { id: "trompeta", label: "Trompeta", emoji: "🎺" },
+    ],
     theme: {
       primary: "#68434f",
       background: "#f0dfd2",
@@ -88,7 +116,21 @@ const CATEGORIES = {
     recipient: "Mi amor",
     message: "Gracias por llenar mis días de alegría. Me encanta compartir la vida contigo.",
     background: "atardecer",
-    elementoCentral: { tipo: "ramo" },
+    elementoCentral: { tipo: "motivos" },
+    tituloSelector: "Elige de 3 a 10 detalles de amor",
+    ayudaSelector: "Combina corazones, rosas y otros símbolos románticos",
+    opcionesVisuales: [
+      { id: "corazon", label: "Corazón", emoji: "💖" },
+      { id: "rosa", label: "Rosa", emoji: "🌹" },
+      { id: "carta", label: "Carta de amor", emoji: "💌" },
+      { id: "cupido", label: "Flecha de amor", emoji: "💘" },
+      { id: "brillo", label: "Brillo", emoji: "✨" },
+      { id: "beso", label: "Beso", emoji: "💋" },
+      { id: "pareja", label: "Pareja", emoji: "💑" },
+      { id: "anillo", label: "Anillo", emoji: "💍" },
+      { id: "abrazo", label: "Abrazo", emoji: "🫂" },
+      { id: "ramo", label: "Ramo", emoji: "💐" },
+    ],
     theme: {
       primary: "#762f48",
       background: "#f0dfd2",
@@ -116,6 +158,8 @@ const CATEGORIES = {
     message: "Gracias por tu amor, tu paciencia y por estar siempre. Te quiero con todo mi corazón.",
     background: "crema",
     elementoCentral: { tipo: "ramo" },
+    tituloSelector: "Elige de 3 a 10 flores",
+    ayudaSelector: "Selecciona tus favoritas para armar el ramo",
     theme: {
       primary: "#665244",
       background: "#f5ecd9",
@@ -142,7 +186,21 @@ const CATEGORIES = {
     recipient: "Papá",
     message: "Gracias por estar siempre ahí y por todo lo que haces por mí. Te quiero mucho.",
     background: "bosque",
-    elementoCentral: { tipo: "icono", emoji: "🏆" },
+    elementoCentral: { tipo: "motivos" },
+    tituloSelector: "Elige de 3 a 10 detalles para papá",
+    ayudaSelector: "Escoge símbolos de sus gustos y momentos favoritos",
+    opcionesVisuales: [
+      { id: "sol", label: "Sol", emoji: "☀️" },
+      { id: "trofeo", label: "Trofeo", emoji: "🏆" },
+      { id: "herramienta", label: "Herramienta", emoji: "🔧" },
+      { id: "estrella", label: "Estrella", emoji: "⭐" },
+      { id: "corbata", label: "Corbata", emoji: "👔" },
+      { id: "medalla", label: "Medalla", emoji: "🏅" },
+      { id: "pelota", label: "Pelota", emoji: "⚽" },
+      { id: "bicicleta", label: "Bicicleta", emoji: "🚲" },
+      { id: "taza", label: "Taza", emoji: "☕" },
+      { id: "bigote", label: "Bigote", emoji: "🥸" },
+    ],
     theme: {
       primary: "#29483d",
       background: "#dfe7d8",
@@ -169,7 +227,21 @@ const CATEGORIES = {
     recipient: "Mi persona favorita",
     message: "Gracias por tu amistad y por hacer que hasta los días normales sean especiales.",
     background: "cielo",
-    elementoCentral: { tipo: "icono", emoji: "🌈" },
+    elementoCentral: { tipo: "motivos" },
+    tituloSelector: "Elige de 3 a 10 detalles de amistad",
+    ayudaSelector: "Añade símbolos alegres para celebrar su amistad",
+    opcionesVisuales: [
+      { id: "arcoiris", label: "Arcoíris", emoji: "🌈" },
+      { id: "amigos", label: "Amigos", emoji: "🫶" },
+      { id: "estrella", label: "Estrella", emoji: "⭐" },
+      { id: "cafe", label: "Café", emoji: "☕" },
+      { id: "globo", label: "Globo", emoji: "🎈" },
+      { id: "rompecabezas", label: "Rompecabezas", emoji: "🧩" },
+      { id: "sonrisa", label: "Sonrisa", emoji: "😊" },
+      { id: "apreton", label: "Apretón de manos", emoji: "🤝" },
+      { id: "confeti", label: "Confeti", emoji: "🎉" },
+      { id: "corazon", label: "Corazón", emoji: "💛" },
+    ],
     theme: {
       primary: "#35565c",
       background: "#dce9e8",
@@ -196,7 +268,21 @@ const CATEGORIES = {
     recipient: "Alguien especial",
     message: "Quería darte las gracias por todo lo que haces. Significa mucho para mí.",
     background: "crema",
-    elementoCentral: { tipo: "icono", emoji: "🙏" },
+    elementoCentral: { tipo: "motivos" },
+    tituloSelector: "Elige de 3 a 10 detalles de agradecimiento",
+    ayudaSelector: "Escoge pequeños símbolos para decir gracias",
+    opcionesVisuales: [
+      { id: "manos", label: "Manos agradecidas", emoji: "🙏" },
+      { id: "corazon", label: "Corazón", emoji: "💛" },
+      { id: "flores", label: "Flores", emoji: "💐" },
+      { id: "destello", label: "Destello", emoji: "✨" },
+      { id: "sobre", label: "Sobre", emoji: "💌" },
+      { id: "laurel", label: "Laurel", emoji: "🌿" },
+      { id: "cinta", label: "Cinta", emoji: "🎗️" },
+      { id: "regalo", label: "Regalo", emoji: "🎁" },
+      { id: "hoja", label: "Hoja", emoji: "🍃" },
+      { id: "estrella", label: "Estrella", emoji: "⭐" },
+    ],
     theme: {
       primary: "#51483c",
       background: "#f5ecd9",
@@ -223,7 +309,21 @@ const CATEGORIES = {
     recipient: "Alguien especial",
     message: "No hace falta una fecha especial para recordarte lo mucho que te quiero.",
     background: "atardecer",
-    elementoCentral: { tipo: "icono", emoji: "🎁" },
+    elementoCentral: { tipo: "motivos" },
+    tituloSelector: "Elige de 3 a 10 detalles",
+    ayudaSelector: "Decora la carta con lo que más le gustaría",
+    opcionesVisuales: [
+      { id: "flor", label: "Flor", emoji: "🌼" },
+      { id: "mariposa", label: "Mariposa", emoji: "🦋" },
+      { id: "regalo", label: "Regalo", emoji: "🎁" },
+      { id: "sonrisa", label: "Sonrisa", emoji: "😊" },
+      { id: "corazon", label: "Corazón", emoji: "💚" },
+      { id: "sol", label: "Sol", emoji: "☀️" },
+      { id: "arcoiris", label: "Arcoíris", emoji: "🌈" },
+      { id: "globo", label: "Globo", emoji: "🎈" },
+      { id: "brillo", label: "Brillo", emoji: "✨" },
+      { id: "trebol", label: "Trébol", emoji: "🍀" },
+    ],
     theme: {
       primary: "#4e5143",
       background: "#f0dfd2",
@@ -314,9 +414,15 @@ const defaults = {
 const card = document.querySelector("#gift-card");
 const bouquet = document.querySelector("#bouquet");
 const flowerCaption = document.querySelector("#flower-caption");
-const flowerGrid = document.querySelector("#flower-grid");
-const flowerCount = document.querySelector("#flower-count");
-const flowerStatus = document.querySelector("#flower-status");
+const visualGrid = document.querySelector("#visual-grid");
+const visualCount = document.querySelector("#visual-count");
+const visualStatus = document.querySelector("#visual-status");
+const visualLegend = document.querySelector("#visual-legend");
+const visualHint = document.querySelector("#visual-hint");
+const categoryMotifs = document.querySelector("#category-motifs");
+const cardScene = document.querySelector("#card-scene");
+const previewOpenButton = document.querySelector("#preview-open-card");
+const previewOpenStatus = document.querySelector("#preview-open-status");
 const recipientInput = document.querySelector("#recipient");
 const messageInput = document.querySelector("#message");
 const senderInput = document.querySelector("#sender");
@@ -330,8 +436,6 @@ const categoryPreview = document.querySelector("#preview-category");
 const decorationPalette = document.querySelector("#decoration-palette");
 const decorationStatus = document.querySelector("#decoration-status");
 const clearDecorationsButton = document.querySelector("#clear-decorations");
-const flowerOptions = document.querySelector("#flower-options");
-const categoryEmblem = document.querySelector("#category-emblem");
 const photoInput = document.querySelector("#photo-input");
 const photoCount = document.querySelector("#photo-count");
 const photoList = document.querySelector("#photo-list");
@@ -341,6 +445,7 @@ const shareStatus = document.querySelector("#share-status");
 const stepCount = document.querySelector("#step-count");
 
 let selectedFlowers = defaults.flowers.slice();
+let selectedMotifs = [];
 let selectedBackground = defaults.background;
 let selectedPhotos = [];
 let currentStep = 1;
@@ -350,19 +455,27 @@ let cardBuilder;
 function readGiftFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const requestedFlowers = (params.get("flores") || "").split(",").filter(Boolean);
+  const requestedMotifs = (params.get("motivos") || "").split(",").filter(Boolean);
   const background = params.get("fondo");
   const requestedCategory = params.get("categoria");
-  const hasPersonalization = ["flores", "fondo", "para", "mensaje", "de"].some((key) => params.has(key));
+  const hasPersonalization = ["flores", "motivos", "fondo", "para", "mensaje", "de"].some((key) => params.has(key));
   const categoryId = Object.prototype.hasOwnProperty.call(CATEGORIES, requestedCategory)
     ? requestedCategory
     : hasPersonalization ? "papa" : null;
+  const category = categoryId ? CATEGORIES[categoryId] : null;
 
   const validFlowers = [...new Set(requestedFlowers)].filter((flower) =>
     Object.prototype.hasOwnProperty.call(flowerPresets, flower)
   );
-  selectedFlowers = validFlowers.length >= 3 && validFlowers.length <= 10
+  selectedFlowers = category?.elementoCentral.tipo === "ramo" && validFlowers.length >= 3 && validFlowers.length <= 10
     ? validFlowers
     : defaults.flowers.slice();
+  const validMotifs = category?.opcionesVisuales
+    ? [...new Set(requestedMotifs)].filter((motif) => category.opcionesVisuales.some((option) => option.id === motif))
+    : [];
+  selectedMotifs = validMotifs.length >= 3 && validMotifs.length <= 10
+    ? validMotifs
+    : category?.opcionesVisuales ? category.opcionesVisuales.slice(0, 3).map((option) => option.id) : [];
   if (categoryId) {
     applyCategory(categoryId);
   }
@@ -390,11 +503,15 @@ function applyCategory(categoryId) {
 function openCategory(categoryId) {
   applyCategory(categoryId);
   selectedFlowers = defaults.flowers.slice();
+  selectedMotifs = CATEGORIES[categoryId].opcionesVisuales
+    ? CATEGORIES[categoryId].opcionesVisuales.slice(0, 3).map((option) => option.id)
+    : [];
   selectedPhotos = [];
   photoInput.value = "";
   photoStatus.textContent = "";
   shareStatus.textContent = "";
-  flowerStatus.textContent = "";
+  visualStatus.textContent = "";
+  renderVisualChoices();
   categoryPicker.hidden = true;
   creatorLayout.hidden = false;
   updateSelectedOptions();
@@ -596,31 +713,33 @@ class CardBuilder {
   }
 
   renderCenterpiece(centrepiece) {
-    if (!["ramo", "icono"].includes(centrepiece.tipo)) {
+    if (!["ramo", "motivos"].includes(centrepiece.tipo)) {
       throw new RangeError(`Elemento central desconocido: ${centrepiece.tipo}`);
     }
 
     const usesBouquet = centrepiece.tipo === "ramo";
-    flowerOptions.hidden = !usesBouquet;
     bouquet.hidden = !usesBouquet;
     flowerCaption.hidden = !usesBouquet;
-    categoryEmblem.hidden = usesBouquet;
-    categoryEmblem.textContent = usesBouquet ? "" : centrepiece.emoji;
+    categoryMotifs.hidden = usesBouquet;
+    visualLegend.textContent = CATEGORIES[this.categoryId].tituloSelector;
+    visualHint.textContent = CATEGORIES[this.categoryId].ayudaSelector;
   }
 
   applyTheme(backgroundId) {
     if (!this.categoryId) return;
 
     const theme = CATEGORIES[this.categoryId].theme;
-    card.style.setProperty("--card-primary", theme.primary);
-    card.style.setProperty("--card-bg", backgroundPresets[backgroundId] || theme.background);
-    card.style.setProperty("--card-accent", theme.accent);
-    card.style.setProperty("--card-font", theme.font);
-    card.style.setProperty("--card-radius", theme.radius);
-    card.style.setProperty("--card-space", theme.spacing);
-    card.style.setProperty("--card-border-color", theme.borderColor);
-    card.style.setProperty("--card-border-style", theme.border);
-    card.style.setProperty("--card-border-width", theme.borderWidth);
+    [card, cardScene].forEach((element) => {
+      element.style.setProperty("--card-primary", theme.primary);
+      element.style.setProperty("--card-bg", backgroundPresets[backgroundId] || theme.background);
+      element.style.setProperty("--card-accent", theme.accent);
+      element.style.setProperty("--card-font", theme.font);
+      element.style.setProperty("--card-radius", theme.radius);
+      element.style.setProperty("--card-space", theme.spacing);
+      element.style.setProperty("--card-border-color", theme.borderColor);
+      element.style.setProperty("--card-border-style", theme.border);
+      element.style.setProperty("--card-border-width", theme.borderWidth);
+    });
   }
 
   renderPalette(stickers) {
@@ -888,45 +1007,75 @@ function createFlowerSvg(flowerId) {
   return svg;
 }
 
-function renderFlowerChoices() {
-  flowerGrid.replaceChildren();
+function renderVisualChoices() {
+  visualGrid.replaceChildren();
+  if (!selectedCategory) {
+    updateSelectedOptions();
+    return;
+  }
 
-  Object.entries(flowerPresets).forEach(([flowerId, flower]) => {
+  const category = CATEGORIES[selectedCategory];
+  const usesFlowers = category.elementoCentral.tipo === "ramo";
+  const choices = usesFlowers
+    ? Object.entries(flowerPresets).map(([id, flower]) => ({ id, label: flower.name }))
+    : category.opcionesVisuales;
+
+  choices.forEach((choice) => {
     const button = document.createElement("button");
     const art = document.createElement("span");
     const name = document.createElement("span");
 
-    button.className = "flower-choice";
+    button.className = "visual-choice";
     button.type = "button";
-    button.dataset.flower = flowerId;
+    button.dataset.visual = choice.id;
     art.className = "choice-art";
-    art.append(createFlowerSvg(flowerId));
+    if (usesFlowers) {
+      art.append(createFlowerSvg(choice.id));
+    } else {
+      const emoji = document.createElement("span");
+      emoji.className = "choice-emoji";
+      emoji.textContent = choice.emoji;
+      emoji.setAttribute("aria-hidden", "true");
+      art.append(emoji);
+    }
     name.className = "choice-name";
-    name.textContent = flower.name;
+    name.textContent = choice.label;
+    button.setAttribute("aria-label", `Seleccionar ${choice.label}`);
     button.append(art, name);
-    button.addEventListener("click", () => toggleFlower(flowerId));
-    flowerGrid.append(button);
+    button.addEventListener("click", () => toggleVisual(choice.id));
+    visualGrid.append(button);
   });
 
   updateSelectedOptions();
 }
 
-function toggleFlower(flowerId) {
-  const isSelected = selectedFlowers.includes(flowerId);
-  flowerStatus.textContent = "";
+function toggleVisual(visualId) {
+  const category = CATEGORIES[selectedCategory];
+  const usesFlowers = category.elementoCentral.tipo === "ramo";
+  const selection = usesFlowers ? selectedFlowers : selectedMotifs;
+  const isSelected = selection.includes(visualId);
+  visualStatus.textContent = "";
 
   if (isSelected) {
-    if (selectedFlowers.length <= 3) {
-      flowerStatus.textContent = "Elige al menos tres flores para formar tu ramo.";
+    if (selection.length <= 3) {
+      visualStatus.textContent = "Elige al menos tres detalles para tu carta.";
       return;
     }
-    selectedFlowers = selectedFlowers.filter((selected) => selected !== flowerId);
+    if (usesFlowers) {
+      selectedFlowers = selectedFlowers.filter((selected) => selected !== visualId);
+    } else {
+      selectedMotifs = selectedMotifs.filter((selected) => selected !== visualId);
+    }
   } else {
-    if (selectedFlowers.length >= 10) {
-      flowerStatus.textContent = "Tu ramo puede tener hasta diez flores.";
+    if (selection.length >= 10) {
+      visualStatus.textContent = "Puedes seleccionar hasta diez detalles.";
       return;
     }
-    selectedFlowers = selectedFlowers.concat(flowerId);
+    if (usesFlowers) {
+      selectedFlowers = selectedFlowers.concat(visualId);
+    } else {
+      selectedMotifs = selectedMotifs.concat(visualId);
+    }
   }
 
   updateSelectedOptions();
@@ -934,12 +1083,14 @@ function toggleFlower(flowerId) {
 }
 
 function updateSelectedOptions() {
-  flowerGrid.querySelectorAll("[data-flower]").forEach((button) => {
-    const isSelected = selectedFlowers.includes(button.dataset.flower);
+  const category = selectedCategory && CATEGORIES[selectedCategory];
+  const selection = category?.elementoCentral.tipo === "ramo" ? selectedFlowers : selectedMotifs;
+  visualGrid.querySelectorAll("[data-visual]").forEach((button) => {
+    const isSelected = selection.includes(button.dataset.visual);
     button.classList.toggle("is-selected", isSelected);
     button.setAttribute("aria-pressed", String(isSelected));
   });
-  flowerCount.textContent = `${selectedFlowers.length}/10`;
+  visualCount.textContent = `${selection.length}/10`;
 
   document.querySelectorAll("[data-background]").forEach((button) => {
     const isSelected = button.dataset.background === selectedBackground;
@@ -995,18 +1146,48 @@ function updatePhotoViews() {
 
 function updatePreview() {
   bouquet.replaceChildren();
+  categoryMotifs.replaceChildren();
+  const category = selectedCategory && CATEGORIES[selectedCategory];
+  const usesFlowers = category?.elementoCentral.tipo === "ramo";
+  bouquet.hidden = !usesFlowers;
+  flowerCaption.hidden = !usesFlowers;
+  categoryMotifs.hidden = !category || usesFlowers;
 
-  selectedFlowers.forEach((flowerId, index) => {
-    const bloom = document.createElement("span");
-    bloom.className = "bouquet-bloom";
-    bloom.style.setProperty("--bloom-index", index);
-    bloom.append(createFlowerSvg(flowerId));
-    bloom.setAttribute("aria-hidden", "true");
-    bouquet.append(bloom);
-  });
+  if (usesFlowers) {
+    selectedFlowers.forEach((flowerId, index) => {
+      const bloom = document.createElement("span");
+      bloom.className = "bouquet-bloom";
+      bloom.style.setProperty("--bloom-index", index);
+      bloom.append(createFlowerSvg(flowerId));
+      bloom.setAttribute("aria-hidden", "true");
+      bouquet.append(bloom);
+    });
 
-  bouquet.setAttribute("aria-label", `Ramo personalizado de ${selectedFlowers.length} flores`);
-  flowerCaption.textContent = `Un ramo personalizado · ${selectedFlowers.length} flores`;
+    bouquet.setAttribute("aria-label", `Ramo personalizado de ${selectedFlowers.length} flores`);
+    flowerCaption.textContent = `Un ramo personalizado · ${selectedFlowers.length} flores`;
+  } else if (category) {
+    const chosenMotifs = selectedMotifs.map((motifId) =>
+      category.opcionesVisuales.find((option) => option.id === motifId)
+    ).filter(Boolean);
+
+    chosenMotifs.forEach((motif) => {
+      const item = document.createElement("span");
+      const emoji = document.createElement("span");
+      const label = document.createElement("span");
+      item.className = "category-motif";
+      item.title = motif.label;
+      emoji.className = "category-motif-emoji";
+      emoji.textContent = motif.emoji;
+      emoji.setAttribute("aria-hidden", "true");
+      label.className = "category-motif-label";
+      label.textContent = motif.label;
+      item.append(emoji, label);
+      categoryMotifs.append(item);
+    });
+    categoryMotifs.setAttribute("aria-label", `Detalles seleccionados para ${category.label}`);
+    flowerCaption.textContent = "";
+  }
+
   categoryPreview.textContent = categoryLabel();
   recipientPreview.textContent = inputValue(recipientInput, defaults.recipient);
   messagePreview.textContent = inputValue(messageInput, "Con todo mi cariño.");
@@ -1086,6 +1267,17 @@ function createGiftDocument() {
   const flowers = selectedFlowers.map((flowerId) =>
     `<span class="bouquet-bloom">${new XMLSerializer().serializeToString(createFlowerSvg(flowerId))}</span>`
   ).join("");
+  const motifs = selectedMotifs.map((motifId) =>
+    category.opcionesVisuales.find((option) => option.id === motifId)
+  ).filter(Boolean);
+  const motifMarkup = motifs.map((motif) =>
+    `<span class="category-motif"><span class="category-motif-emoji" aria-hidden="true">${escapeHtml(motif.emoji)}</span><span class="category-motif-label">${escapeHtml(motif.label)}</span></span>`
+  ).join("");
+  const coverArtMarkup = category.elementoCentral.tipo === "ramo"
+    ? selectedFlowers.slice(0, 3).map((flowerId) =>
+      `<span class="cover-bloom">${new XMLSerializer().serializeToString(createFlowerSvg(flowerId))}</span>`
+    ).join("")
+    : motifs.slice(0, 3).map((motif) => `<span>${escapeHtml(motif.emoji)}</span>`).join("");
   const photos = selectedPhotos.map((photo, index) =>
     `<img src="${escapeHtml(photo.dataUrl)}" alt="Recuerdo ${index + 1}">`
   ).join("");
@@ -1101,7 +1293,7 @@ function createGiftDocument() {
   const flowerDescription = `Un ramo personalizado · ${selectedFlowers.length} flores`;
   const centerpieceMarkup = category.elementoCentral.tipo === "ramo"
     ? `<div class="bouquet" aria-label="${bouquetLabel}">${flowers}</div><p class="caption">${flowerDescription}</p>`
-    : `<div class="category-emblem" aria-hidden="true">${escapeHtml(category.elementoCentral.emoji)}</div>`;
+    : `<div class="category-motifs" aria-label="Detalles decorativos de ${occasion}">${motifMarkup}</div><p class="caption">Detalles elegidos para ti</p>`;
 
   return `<!DOCTYPE html>
 <html lang="es">
@@ -1113,13 +1305,32 @@ function createGiftDocument() {
   <style>
     * { box-sizing: border-box; }
     body { min-height: 100vh; display: grid; place-items: center; margin: 0; padding: 24px; background: #f7f4ed; color: #354b3c; font-family: Georgia, serif; }
-    main { --card-primary: ${theme.primary}; --card-bg: ${background}; --card-accent: ${theme.accent}; --card-font: ${theme.font}; --card-radius: ${theme.radius}; --card-space: ${theme.spacing}; --card-border-color: ${theme.borderColor}; --card-border-style: ${theme.border}; --card-border-width: ${theme.borderWidth}; position: relative; width: min(100%, 520px); min-height: 460px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: var(--card-space); border: var(--card-border-width) var(--card-border-style) var(--card-border-color); border-radius: var(--card-radius); background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.6), transparent 60%), var(--card-bg); box-shadow: 0 16px 45px rgba(58,65,48,.15); color: var(--card-primary); font-family: var(--card-font); text-align: center; }
+    .letter-stage { --card-primary: ${theme.primary}; --card-bg: ${background}; --card-accent: ${theme.accent}; --card-font: ${theme.font}; --card-radius: ${theme.radius}; --card-space: ${theme.spacing}; --card-border-color: ${theme.borderColor}; --card-border-style: ${theme.border}; --card-border-width: ${theme.borderWidth}; position: relative; display: grid; width: min(100%, 520px); min-height: 460px; perspective: 1100px; }
+    .letter-card { position: relative; grid-area: 1 / 1; z-index: 1; min-height: 460px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: var(--card-space); border: var(--card-border-width) var(--card-border-style) var(--card-border-color); border-radius: var(--card-radius); background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.6), transparent 60%), var(--card-bg); box-shadow: 0 16px 45px rgba(58,65,48,.15); color: var(--card-primary); font-family: var(--card-font); text-align: center; opacity: 0; transform: translateY(20px) scale(.97); transition: opacity .65s ease .28s, transform .65s ease .28s; }
+    .letter-stage.is-open .letter-card { opacity: 1; transform: none; }
+    .envelope-cover { position: absolute; inset: 0; z-index: 5; display: grid; width: 100%; min-height: 100%; place-items: center; overflow: hidden; padding: var(--card-space); border: var(--card-border-width) var(--card-border-style) var(--card-border-color); border-radius: var(--card-radius); background: linear-gradient(145deg, rgba(255,255,255,.78), transparent 58%), var(--card-bg); box-shadow: 0 16px 45px rgba(58,65,48,.15); color: var(--card-primary); font-family: var(--card-font); cursor: pointer; }
+    .envelope-cover::after { position: absolute; inset: auto 0 0; z-index: 1; height: 57%; background: rgba(255,255,255,.2); clip-path: polygon(0 100%, 50% 32%, 100% 100%); content: ""; }
+    .envelope-flap { position: absolute; inset: 0 0 auto; z-index: 2; height: 58%; background: rgba(255,255,255,.36); clip-path: polygon(0 0, 100% 0, 50% 72%); transform-origin: top; transition: transform .72s ease; }
+    .envelope-copy { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .cover-category { color: var(--card-accent); font: 700 11px var(--card-font); letter-spacing: .2em; }
+    .cover-motifs { display: flex; min-height: 72px; align-items: center; justify-content: center; gap: 5px; font: 40px sans-serif; }
+    .cover-bloom { display: inline-grid; width: 54px; height: 54px; place-items: center; }
+    .cover-bloom svg { width: 100%; height: 100%; }
+    .cover-recipient { color: var(--card-primary); font: italic 22px var(--card-font); }
+    .cover-seal { display: grid; width: 48px; height: 48px; place-items: center; border: 2px solid rgba(255,255,255,.75); border-radius: 50%; background: var(--card-accent); color: white; font: 24px sans-serif; box-shadow: 0 4px 12px rgba(50,55,45,.18); }
+    .cover-instruction { color: var(--card-primary); font: 12px var(--card-font); opacity: .8; }
+    .letter-stage.is-open .envelope-cover { animation: envelope-open 1s ease-in forwards; }
+    .letter-stage.is-open .envelope-flap { transform: rotateX(180deg); }
+    @keyframes envelope-open { 0%, 15% { opacity: 1; transform: translateY(0) scale(1); } 62% { opacity: 1; transform: translateY(-10px) scale(1.015); } 100% { opacity: 0; transform: translateY(-28px) scale(1.03); visibility: hidden; } }
     .content { position: relative; z-index: 3; width: 100%; margin: auto; }
     .kicker { color: var(--card-accent); font: 700 11px var(--card-font); letter-spacing: .2em; }
-    .category-emblem { display: grid; min-height: 146px; place-items: center; color: var(--card-accent); font: 64px sans-serif; }
     .bouquet { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 3px; margin: 24px auto 8px; }
     .bouquet-bloom { display: grid; width: 68px; height: 68px; place-items: center; }
     .flower-illustration { display: block; width: 100%; height: 100%; overflow: visible; }
+    .category-motifs { display: flex; min-height: 146px; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 8px; margin: 8px auto; }
+    .category-motif { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 3px; }
+    .category-motif-emoji { font: 39px sans-serif; }
+    .category-motif-label { color: var(--card-primary); font: 10px var(--card-font); }
     .caption { color: var(--card-primary); font-style: italic; }
     .rule { height: 1px; margin: 28px 0 21px; background: var(--card-accent); opacity: .45; }
     .for { margin: 0 0 7px; color: var(--card-primary); font-size: 13px; }
@@ -1136,25 +1347,52 @@ function createGiftDocument() {
     .border-top-right { right: 0; left: auto; transform: scaleX(-1); }
     .border-bottom-left { top: auto; bottom: 0; transform: scaleY(-1); }
     .border-bottom-right { top: auto; right: 0; bottom: 0; left: auto; transform: scale(-1); }
+    @media (max-width: 480px) { body { padding: 14px; } .letter-card, .envelope-cover { padding: 24px 15px 17px; } .category-motif-emoji { font-size: 32px; } .category-motif-label { font-size: 8px; } }
+    @media (prefers-reduced-motion: reduce) { .letter-card, .envelope-flap { transition: none; } .letter-stage.is-open .letter-card { opacity: 1; transform: none; } .letter-stage.is-open .envelope-cover { animation: none; visibility: hidden; } }
   </style>
 </head>
 <body>
-  <main style="${themeStyles}">
-    <div class="content">
-      <p class="kicker">${occasion}</p>
-      ${centerpieceMarkup}
-      <div class="rule" aria-hidden="true"></div>
-      <p class="for">Para</p>
-      <h1>${recipient}</h1>
-      <p class="message">${message}</p>
-      <div class="photos">${photos}</div>
-      <p class="signoff">Con cariño,</p>
-      <p class="sender">${sender}</p>
-      <p class="heart">♡</p>
-    </div>
-    ${decorations}
-    ${borderMarkup}
-  </main>
+  <div class="letter-stage" id="letter-stage" style="${themeStyles}">
+    <main class="letter-card" id="gift-letter" aria-hidden="true" tabindex="-1">
+      <div class="content">
+        <p class="kicker">${occasion}</p>
+        ${centerpieceMarkup}
+        <div class="rule" aria-hidden="true"></div>
+        <p class="for">Para</p>
+        <h1>${recipient}</h1>
+        <p class="message">${message}</p>
+        <div class="photos">${photos}</div>
+        <p class="signoff">Con cariño,</p>
+        <p class="sender">${sender}</p>
+        <p class="heart">♡</p>
+      </div>
+      ${decorations}
+      ${borderMarkup}
+    </main>
+    <button class="envelope-cover" id="open-envelope" type="button" aria-controls="gift-letter" aria-expanded="false" aria-label="Abrir la carta para ${recipient}">
+      <span class="envelope-flap" aria-hidden="true"></span>
+      <span class="envelope-copy" aria-hidden="true">
+        <span class="cover-category">${occasion}</span>
+        <span class="cover-motifs">${coverArtMarkup}</span>
+        <span class="cover-seal">✉</span>
+        <span class="cover-recipient">Para ${recipient}</span>
+        <span class="cover-instruction">Haz clic para abrir</span>
+      </span>
+      ${borderMarkup}
+    </button>
+  </div>
+  <script>
+    const stage = document.querySelector("#letter-stage");
+    const openButton = document.querySelector("#open-envelope");
+    const letter = document.querySelector("#gift-letter");
+    openButton.addEventListener("click", () => {
+      if (stage.classList.contains("is-open")) return;
+      stage.classList.add("is-open");
+      openButton.setAttribute("aria-expanded", "true");
+      letter.setAttribute("aria-hidden", "false");
+      window.setTimeout(() => letter.focus({ preventScroll: true }), 650);
+    });
+  </script>
 </body>
 </html>`;
 }
@@ -1184,6 +1422,22 @@ document.querySelectorAll("[data-background]").forEach((button) => {
 
 document.querySelectorAll("[data-category]").forEach((button) => {
   button.addEventListener("click", () => openCategory(button.dataset.category));
+});
+
+let previewOpeningTimer;
+previewOpenButton.addEventListener("click", () => {
+  window.clearTimeout(previewOpeningTimer);
+  cardScene.classList.remove("is-opening");
+  void cardScene.offsetWidth;
+  cardScene.classList.add("is-opening");
+  previewOpenButton.disabled = true;
+  previewOpenStatus.textContent = "Mira cómo se abre la carta.";
+  const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 1500;
+  previewOpeningTimer = window.setTimeout(() => {
+    cardScene.classList.remove("is-opening");
+    previewOpenButton.disabled = false;
+    previewOpenStatus.textContent = "";
+  }, duration);
 });
 
 document.querySelector("#reset-gift").addEventListener("click", chooseAnotherCategory);
@@ -1269,7 +1523,7 @@ document.querySelector("#share-whatsapp").addEventListener("click", async () => 
 
 const initialCategory = readGiftFromUrl();
 cardBuilder = new CardBuilder(initialCategory);
-renderFlowerChoices();
+renderVisualChoices();
 updateSelectedOptions();
 updatePhotoViews();
 if (initialCategory) {

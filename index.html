@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <main class="app-shell">
@@ -64,14 +64,14 @@
 
         <section class="wizard-step" data-step-panel="1" aria-labelledby="step-one-title">
           <h3 class="wizard-title" id="step-one-title" tabindex="-1">Diseña tu carta</h3>
-          <fieldset class="control-group flower-options" id="flower-options">
-            <legend>Elige de 3 a 10 flores</legend>
-            <div class="flower-picker-heading">
-              <span>Selecciona tus favoritas para armar el ramo</span>
-              <span class="flower-count" id="flower-count" aria-live="polite">3/10</span>
+          <fieldset class="control-group visual-options" id="visual-options">
+            <legend id="visual-legend">Elige los detalles para tu carta</legend>
+            <div class="visual-picker-heading">
+              <span id="visual-hint">Selecciona tus favoritos para personalizar el diseño</span>
+              <span class="visual-count" id="visual-count" aria-live="polite">3/10</span>
             </div>
-            <div class="flower-grid" id="flower-grid"></div>
-            <p class="flower-status" id="flower-status" role="status" aria-live="polite"></p>
+            <div class="visual-grid" id="visual-grid"></div>
+            <p class="visual-status" id="visual-status" role="status" aria-live="polite"></p>
           </fieldset>
 
           <fieldset class="control-group background-options">
@@ -155,22 +155,31 @@
           <p class="decoration-status" id="decoration-status" role="status" aria-live="polite"></p>
         </section>
 
-        <article class="gift-card" id="gift-card" aria-label="Vista previa de tu carta">
-          <div class="card-content">
-            <p class="card-kicker" id="preview-category">UN DETALLE PARA TI</p>
-            <div class="category-emblem" id="category-emblem" aria-hidden="true" hidden></div>
-            <div class="bouquet" id="bouquet" aria-label="Ramo personalizado"></div>
-            <p class="flower-caption" id="flower-caption">Un ramo hecho con cariño</p>
-            <div class="memory-photos" id="memory-photos" aria-label="Fotos para la tarjeta" hidden></div>
-            <div class="card-divider" aria-hidden="true"></div>
-            <p class="card-to">Para <span id="preview-recipient">Papá</span></p>
-            <p class="card-message" id="preview-message">Gracias por estar siempre ahí. Te quiero mucho.</p>
-            <p class="card-signoff">Con cariño,</p>
-            <p class="card-sender" id="preview-sender">Tu persona favorita</p>
-            <span class="card-heart" aria-hidden="true">♡</span>
+        <div class="card-scene" id="card-scene">
+          <article class="gift-card" id="gift-card" aria-label="Vista previa de tu carta">
+            <div class="card-content">
+              <p class="card-kicker" id="preview-category">UN DETALLE PARA TI</p>
+              <div class="category-motifs" id="category-motifs" hidden></div>
+              <div class="bouquet" id="bouquet" aria-label="Ramo personalizado"></div>
+              <p class="flower-caption" id="flower-caption">Un ramo hecho con cariño</p>
+              <div class="memory-photos" id="memory-photos" aria-label="Fotos para la tarjeta" hidden></div>
+              <div class="card-divider" aria-hidden="true"></div>
+              <p class="card-to">Para <span id="preview-recipient">Papá</span></p>
+              <p class="card-message" id="preview-message">Gracias por estar siempre ahí. Te quiero mucho.</p>
+              <p class="card-signoff">Con cariño,</p>
+              <p class="card-sender" id="preview-sender">Tu persona favorita</p>
+              <span class="card-heart" aria-hidden="true">♡</span>
+            </div>
+            <p class="card-footer">Hecho con amor, especialmente para ti</p>
+          </article>
+          <div class="preview-envelope" aria-hidden="true">
+            <span class="preview-envelope-flap"></span>
+            <span class="preview-envelope-seal">✉</span>
+            <span class="preview-envelope-label">Una carta para ti</span>
           </div>
-          <p class="card-footer">Hecho con amor, especialmente para ti</p>
-        </article>
+        </div>
+        <button class="preview-open-button" id="preview-open-card" type="button">Probar cómo se abre la carta</button>
+        <p class="preview-open-status" id="preview-open-status" role="status" aria-live="polite"></p>
         <p class="preview-hint"><span aria-hidden="true">♡</span> Cada detalle lo elegiste tú.</p>
       </section>
     </div>

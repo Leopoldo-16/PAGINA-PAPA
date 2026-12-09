@@ -362,7 +362,7 @@ h1 em {
   font-size: 0.68rem;
 }
 
-.flower-picker-heading {
+.visual-picker-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -372,7 +372,7 @@ h1 em {
   font-size: 0.65rem;
 }
 
-.flower-count {
+.visual-count {
   display: inline-grid;
   min-width: 46px;
   height: 27px;
@@ -386,13 +386,13 @@ h1 em {
   letter-spacing: 0.02em;
 }
 
-.flower-grid {
+.visual-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 
-.flower-choice {
+.visual-choice {
   display: flex;
   min-width: 0;
   min-height: 103px;
@@ -407,11 +407,11 @@ h1 em {
   transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
 }
 
-.flower-choice:hover {
+.visual-choice:hover {
   transform: translateY(-2px);
 }
 
-.flower-choice.is-selected {
+.visual-choice.is-selected {
   border-color: #749078;
   background: #f1f5ee;
   box-shadow: inset 0 0 0 1px #749078;
@@ -422,6 +422,11 @@ h1 em {
   width: min(100%, 70px);
   height: 68px;
   place-items: center;
+}
+
+.choice-emoji {
+  font-size: 3rem;
+  line-height: 1;
 }
 
 .flower-illustration {
@@ -441,7 +446,7 @@ h1 em {
   text-align: center;
 }
 
-.flower-status {
+.visual-status {
   min-height: 14px;
   margin: 7px 0 0;
   color: #9a5146;
@@ -892,6 +897,12 @@ h1 em {
   font-size: 0.63rem;
 }
 
+.card-scene {
+  position: relative;
+  width: 100%;
+  perspective: 1100px;
+}
+
 .gift-card {
   --card-primary: #29483d;
   --card-bg: #f5ecd9;
@@ -921,19 +932,135 @@ h1 em {
   transition: background-color 200ms ease, border-radius 200ms ease;
 }
 
-.category-emblem[hidden],
+.preview-envelope {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: var(--card-border-width) var(--card-border-style) var(--card-border-color);
+  border-radius: var(--card-radius);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), transparent 58%), var(--card-bg);
+  box-shadow: 0 10px 28px rgba(80, 68, 47, 0.11);
+  color: var(--card-primary);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(15px) scale(0.96);
+}
+
+.card-scene.is-opening .preview-envelope {
+  animation: preview-envelope-open 1.5s ease both;
+}
+
+.preview-envelope-flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 58%;
+  background: rgba(255, 255, 255, 0.38);
+  clip-path: polygon(0 0, 100% 0, 50% 72%);
+  transform-origin: top;
+}
+
+.card-scene.is-opening .preview-envelope-flap {
+  animation: preview-flap-open 0.8s ease 0.55s both;
+}
+
+.preview-envelope-seal {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: var(--card-accent);
+  box-shadow: 0 4px 12px rgba(50, 55, 45, 0.18);
+  color: white;
+  font-size: 1.6rem;
+}
+
+.preview-envelope-label {
+  position: absolute;
+  bottom: 17%;
+  color: var(--card-primary);
+  font-family: var(--card-font);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.preview-open-button {
+  display: block;
+  margin: 12px auto 0;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffefa;
+  color: var(--green-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.preview-open-button:hover {
+  background: #f1f5ee;
+}
+
+.preview-open-status {
+  min-height: 1em;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.65rem;
+  text-align: center;
+}
+
+@keyframes preview-envelope-open {
+  0%, 15% { opacity: 0; transform: translateY(15px) scale(0.96); }
+  25%, 62% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-24px) scale(1.03); }
+}
+
+@keyframes preview-flap-open {
+  to { transform: rotateX(180deg); }
+}
+
+.category-motifs[hidden],
 .bouquet[hidden],
 .flower-caption[hidden] {
   display: none !important;
 }
 
-.category-emblem {
-  display: grid;
+.category-motifs {
+  display: flex;
+  width: min(100%, 360px);
   min-height: 146px;
-  place-items: center;
-  color: var(--card-accent);
-  font-size: clamp(3.5rem, 11vw, 5rem);
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px auto;
+}
+
+.category-motif {
+  display: flex;
+  min-width: 54px;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.category-motif-emoji {
+  font-size: clamp(1.75rem, 5vw, 2.45rem);
   line-height: 1;
+}
+
+.category-motif-label {
+  max-width: 70px;
+  color: var(--card-primary);
+  font-size: 0.58rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .card-border-ornament {
@@ -1241,7 +1368,7 @@ h1 em {
     padding: 20px 17px;
   }
 
-  .flower-grid {
+  .visual-grid {
     gap: 6px;
   }
 
@@ -1286,5 +1413,10 @@ h1 em {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .card-scene.is-opening .preview-envelope,
+  .card-scene.is-opening .preview-envelope-flap {
+    animation-duration: 0.01ms !important;
   }
 }
