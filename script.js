@@ -34,6 +34,7 @@ const CATEGORIES = {
     recipient: "Alguien especial",
     message: "Que esta Navidad te regale momentos bonitos, mucha paz y todo el cariño que mereces.",
     background: "bosque",
+    elementoCentral: { tipo: "icono", emoji: "🎄" },
     theme: {
       primary: "#244536",
       background: "#dfe7d8",
@@ -52,13 +53,15 @@ const CATEGORIES = {
       { id: "estrella", label: "Estrella", emoji: "⭐" },
       { id: "copo", label: "Copo de nieve", emoji: "❄️" },
     ],
-    effect: { type: "snow", count: 48, colors: ["#ffffff", "#d9efff"], speed: 0.65 },
+    bordeDecorativo: { motivo: "pino", primario: "#416b4d", acento: "#bf3646" },
+    efectoParticulas: "nieve",
   },
   cumpleanos: {
     label: "FELIZ CUMPLEAÑOS",
     recipient: "Alguien especial",
     message: "¡Feliz cumpleaños! Espero que tu día esté lleno de alegría, sorpresas bonitas y mucho cariño.",
     background: "atardecer",
+    elementoCentral: { tipo: "icono", emoji: "🎂" },
     theme: {
       primary: "#68434f",
       background: "#f0dfd2",
@@ -77,13 +80,15 @@ const CATEGORIES = {
       { id: "vela", label: "Vela", emoji: "🕯️" },
       { id: "regalo", label: "Regalo", emoji: "🎁" },
     ],
-    effect: { type: "confetti", count: 56, colors: ["#f2a64a", "#e76f8a", "#8d79bf", "#56a58e"], speed: 1.15 },
+    bordeDecorativo: { motivo: "banderines", primario: "#d76564", acento: "#e5aa3c" },
+    efectoParticulas: "confeti",
   },
   amor: {
     label: "CON TODO MI AMOR",
     recipient: "Mi amor",
     message: "Gracias por llenar mis días de alegría. Me encanta compartir la vida contigo.",
     background: "atardecer",
+    elementoCentral: { tipo: "ramo" },
     theme: {
       primary: "#762f48",
       background: "#f0dfd2",
@@ -102,13 +107,15 @@ const CATEGORIES = {
       { id: "cupido", label: "Flecha de amor", emoji: "💘" },
       { id: "brillo", label: "Brillo", emoji: "✨" },
     ],
-    effect: { type: "hearts", count: 24, colors: ["#e989a2", "#f4b7c4", "#d97890"], speed: 0.7 },
+    bordeDecorativo: { motivo: "filigrana", primario: "#b94f70", acento: "#d8aa62" },
+    efectoParticulas: "petalos-viento",
   },
   mama: {
     label: "PARA MAMÁ",
     recipient: "Mamá",
     message: "Gracias por tu amor, tu paciencia y por estar siempre. Te quiero con todo mi corazón.",
     background: "crema",
+    elementoCentral: { tipo: "ramo" },
     theme: {
       primary: "#665244",
       background: "#f5ecd9",
@@ -127,13 +134,15 @@ const CATEGORIES = {
       { id: "corazon", label: "Corazón", emoji: "💗" },
       { id: "mariposa", label: "Mariposa", emoji: "🦋" },
     ],
-    effect: { type: "petals", count: 30, colors: ["#e8a8b6", "#f3c5bf", "#f0d7a2"], speed: 0.55 },
+    bordeDecorativo: { motivo: "peonia", primario: "#d28491", acento: "#e8c1ad" },
+    efectoParticulas: "petalos",
   },
   papa: {
     label: "PARA PAPÁ",
     recipient: "Papá",
     message: "Gracias por estar siempre ahí y por todo lo que haces por mí. Te quiero mucho.",
     background: "bosque",
+    elementoCentral: { tipo: "icono", emoji: "🏆" },
     theme: {
       primary: "#29483d",
       background: "#dfe7d8",
@@ -152,13 +161,15 @@ const CATEGORIES = {
       { id: "estrella", label: "Estrella", emoji: "⭐" },
       { id: "corbata", label: "Corbata", emoji: "👔" },
     ],
-    effect: { type: "sparkles", count: 22, colors: ["#f3d37b", "#d7e8d0", "#ffffff"], speed: 0.45 },
+    bordeDecorativo: { motivo: "hojas", primario: "#44664e", acento: "#c79a4a" },
+    efectoParticulas: "hojas-otono",
   },
   amistad: {
     label: "PARA UN GRAN AMIGO",
     recipient: "Mi persona favorita",
     message: "Gracias por tu amistad y por hacer que hasta los días normales sean especiales.",
     background: "cielo",
+    elementoCentral: { tipo: "icono", emoji: "🌈" },
     theme: {
       primary: "#35565c",
       background: "#dce9e8",
@@ -177,13 +188,15 @@ const CATEGORIES = {
       { id: "cafe", label: "Café", emoji: "☕" },
       { id: "globo", label: "Globo", emoji: "🎈" },
     ],
-    effect: { type: "bubbles", count: 28, colors: ["#8dc9c1", "#c2e6df", "#f7e3a8"], speed: 0.6 },
+    bordeDecorativo: { motivo: "estrellas", primario: "#548c98", acento: "#e4b75e" },
+    efectoParticulas: "estrellas",
   },
   agradecimiento: {
     label: "GRACIAS DE CORAZÓN",
     recipient: "Alguien especial",
     message: "Quería darte las gracias por todo lo que haces. Significa mucho para mí.",
     background: "crema",
+    elementoCentral: { tipo: "icono", emoji: "🙏" },
     theme: {
       primary: "#51483c",
       background: "#f5ecd9",
@@ -202,13 +215,15 @@ const CATEGORIES = {
       { id: "destello", label: "Destello", emoji: "✨" },
       { id: "sobre", label: "Sobre", emoji: "💌" },
     ],
-    effect: { type: "petals", count: 22, colors: ["#e3bf79", "#e7a9a0", "#f4e3b2"], speed: 0.45 },
+    bordeDecorativo: { motivo: "laurel", primario: "#a17c3d", acento: "#d5b66e" },
+    efectoParticulas: "hojas-doradas",
   },
   "porque-si": {
     label: "UN DETALLE PARA TI",
     recipient: "Alguien especial",
     message: "No hace falta una fecha especial para recordarte lo mucho que te quiero.",
     background: "atardecer",
+    elementoCentral: { tipo: "icono", emoji: "🎁" },
     theme: {
       primary: "#4e5143",
       background: "#f0dfd2",
@@ -227,8 +242,65 @@ const CATEGORIES = {
       { id: "sonrisa", label: "Sonrisa", emoji: "😊" },
       { id: "corazon", label: "Corazón", emoji: "💚" },
     ],
-    effect: { type: "bubbles", count: 24, colors: ["#eeb69d", "#f4d2a7", "#d8c4e7"], speed: 0.5 },
+    bordeDecorativo: { motivo: "minimal", primario: "#b77e66", acento: "#ddc6a9" },
+    efectoParticulas: "brillos",
   },
+};
+
+const BORDER_MOTIFS = {
+  pino: [
+    { tag: "path", attrs: { d: "M8 112 C30 85 51 49 103 10", fill: "none", stroke: "$primary", "stroke-width": "5", "stroke-linecap": "round" } },
+    { tag: "path", attrs: { d: "M31 83 L12 76 M34 80 L18 92 M50 62 L31 55 M53 59 L39 73 M70 39 L52 32 M72 37 L61 51 M89 22 L77 15 M91 20 L83 33", fill: "none", stroke: "$primary", "stroke-width": "3.5", "stroke-linecap": "round" } },
+    { tag: "circle", attrs: { cx: "91", cy: "46", r: "5", fill: "$accent" } },
+    { tag: "circle", attrs: { cx: "101", cy: "39", r: "4", fill: "$accent" } },
+    { tag: "circle", attrs: { cx: "84", cy: "37", r: "4", fill: "$accent" } },
+  ],
+  banderines: [
+    { tag: "path", attrs: { d: "M8 20 Q55 58 110 18", fill: "none", stroke: "$primary", "stroke-width": "3" } },
+    { tag: "path", attrs: { d: "M25 35 L18 57 L38 48 Z M51 48 L47 70 L65 58 Z M79 43 L80 65 L95 49 Z", fill: "$accent", stroke: "$primary", "stroke-width": "1.5" } },
+    { tag: "ellipse", attrs: { cx: "94", cy: "84", rx: "12", ry: "16", fill: "none", stroke: "$primary", "stroke-width": "3" } },
+    { tag: "path", attrs: { d: "M94 100 Q91 109 96 114", fill: "none", stroke: "$primary", "stroke-width": "2" } },
+  ],
+  filigrana: [
+    { tag: "path", attrs: { d: "M8 111 C34 88 17 64 43 54 C69 44 45 24 72 12 C86 6 101 14 99 27 C97 38 81 39 78 29", fill: "none", stroke: "$primary", "stroke-width": "3", "stroke-linecap": "round" } },
+    { tag: "path", attrs: { d: "M25 94 C17 83 11 84 9 88 C8 94 17 99 25 94 M46 62 C35 53 29 57 30 63 C32 69 40 69 46 62 M72 39 C65 28 57 31 58 37 C60 43 67 44 72 39", fill: "$accent", stroke: "$primary", "stroke-width": "1.4" } },
+    { tag: "circle", attrs: { cx: "97", cy: "20", r: "5", fill: "$accent" } },
+  ],
+  peonia: [
+    { tag: "path", attrs: { d: "M12 108 Q33 79 53 69 M53 69 Q65 39 95 14", fill: "none", stroke: "$primary", "stroke-width": "3.5", "stroke-linecap": "round" } },
+    { tag: "ellipse", attrs: { cx: "47", cy: "48", rx: "10", ry: "19", transform: "rotate(-42 47 48)", fill: "$accent", stroke: "$primary", "stroke-width": "1.4" } },
+    { tag: "ellipse", attrs: { cx: "65", cy: "34", rx: "9", ry: "18", transform: "rotate(38 65 34)", fill: "$accent", stroke: "$primary", "stroke-width": "1.4" } },
+    { tag: "path", attrs: { d: "M17 79 C4 63 18 48 30 57 C42 45 55 60 43 73 C39 88 22 91 17 79 Z M31 60 C28 53 22 55 23 62 M43 72 C51 67 49 60 43 60", fill: "none", stroke: "$primary", "stroke-width": "2" } },
+    { tag: "circle", attrs: { cx: "31", cy: "70", r: "4", fill: "$accent" } },
+  ],
+  hojas: [
+    { tag: "path", attrs: { d: "M8 111 Q48 70 105 13", fill: "none", stroke: "$primary", "stroke-width": "3.5", "stroke-linecap": "round" } },
+    { tag: "path", attrs: { d: "M25 94 C8 91 7 78 11 73 C24 73 32 80 25 94 Z M43 76 C28 69 31 57 37 53 C49 57 52 67 43 76 Z M62 57 C48 48 53 37 60 34 C71 40 72 49 62 57 Z M82 36 C71 26 78 16 86 15 C95 23 93 31 82 36 Z", fill: "$accent", stroke: "$primary", "stroke-width": "1.5" } },
+  ],
+  estrellas: [
+    { tag: "path", attrs: { d: "M8 108 C34 83 44 44 105 16 C86 47 86 72 106 88", fill: "none", stroke: "$primary", "stroke-width": "3", "stroke-linecap": "round" } },
+    { tag: "path", attrs: { d: "M33 53 L37 63 L48 64 L40 71 L42 82 L33 76 L24 82 L26 71 L18 64 L29 63 Z M78 20 L81 27 L89 28 L83 33 L85 41 L78 36 L71 41 L73 33 L67 28 L75 27 Z", fill: "$accent", stroke: "$primary", "stroke-width": "1.4" } },
+    { tag: "path", attrs: { d: "M43 100 Q57 83 70 100 Q83 117 96 99", fill: "none", stroke: "$primary", "stroke-width": "3" } },
+  ],
+  laurel: [
+    { tag: "path", attrs: { d: "M9 110 Q53 79 104 13", fill: "none", stroke: "$primary", "stroke-width": "3", "stroke-linecap": "round" } },
+    { tag: "path", attrs: { d: "M24 96 C10 96 7 87 10 81 C21 78 29 85 24 96 Z M39 82 C26 78 25 68 30 63 C42 64 47 73 39 82 Z M54 65 C42 59 44 49 50 45 C61 48 64 56 54 65 Z M70 47 C60 39 64 30 71 27 C81 32 82 40 70 47 Z M85 29 C78 21 82 13 89 11 C98 16 97 23 85 29 Z", fill: "$accent", stroke: "$primary", "stroke-width": "1.4" } },
+  ],
+  minimal: [
+    { tag: "path", attrs: { d: "M10 58 V16 H52 M10 36 L30 16 M62 16 H108 V58 M108 66 V108 H66 M58 108 H16 V66", fill: "none", stroke: "$primary", "stroke-width": "2.5", "stroke-linecap": "round" } },
+    { tag: "path", attrs: { d: "M30 43 L34 51 L43 52 L36 58 L38 67 L30 62 L22 67 L24 58 L17 52 L26 51 Z M88 77 L91 83 L98 84 L93 89 L94 96 L88 92 L82 96 L83 89 L78 84 L85 83 Z", fill: "$accent" } },
+  ],
+};
+
+const PARTICLE_TYPES = {
+  nieve: { emojis: ["❄", "❅", "❆"], cantidad: 34, velocidad: 0.55, tamanoMin: 9, tamanoMax: 16, balanceo: 0.12, brisa: 0.03 },
+  confeti: { emojis: ["🎉", "🎊", "✦", "●"], cantidad: 38, velocidad: 1.15, tamanoMin: 10, tamanoMax: 17, balanceo: 0.42, brisa: 0.08 },
+  "petalos-viento": { emojis: ["🌸", "🌺", "✿"], cantidad: 22, velocidad: 0.48, tamanoMin: 12, tamanoMax: 20, balanceo: 1.05, brisa: 0.38 },
+  petalos: { emojis: ["🌷", "🌸", "❀"], cantidad: 24, velocidad: 0.4, tamanoMin: 11, tamanoMax: 18, balanceo: 0.58, brisa: 0.12 },
+  "hojas-otono": { emojis: ["🍂", "🍁", "🍃"], cantidad: 25, velocidad: 0.62, tamanoMin: 13, tamanoMax: 20, balanceo: 0.78, brisa: 0.2 },
+  estrellas: { emojis: ["✦", "✧", "⭐"], cantidad: 24, velocidad: 0.43, tamanoMin: 10, tamanoMax: 17, balanceo: 0.35, brisa: 0.08 },
+  "hojas-doradas": { emojis: ["🍂", "🍃", "✧"], cantidad: 22, velocidad: 0.42, tamanoMin: 12, tamanoMax: 18, balanceo: 0.48, brisa: 0.1 },
+  brillos: { emojis: ["✦", "✧", "✴"], cantidad: 20, velocidad: 0.32, tamanoMin: 8, tamanoMax: 14, balanceo: 0.22, brisa: 0.04 },
 };
 
 const defaults = {
@@ -258,7 +330,8 @@ const categoryPreview = document.querySelector("#preview-category");
 const decorationPalette = document.querySelector("#decoration-palette");
 const decorationStatus = document.querySelector("#decoration-status");
 const clearDecorationsButton = document.querySelector("#clear-decorations");
-const ambientCanvas = document.querySelector("#ambient-canvas");
+const flowerOptions = document.querySelector("#flower-options");
+const categoryEmblem = document.querySelector("#category-emblem");
 const photoInput = document.querySelector("#photo-input");
 const photoCount = document.querySelector("#photo-count");
 const photoList = document.querySelector("#photo-list");
@@ -344,20 +417,153 @@ function categoryLabel() {
   return selectedCategory ? CATEGORIES[selectedCategory].label : "UN DETALLE PARA TI";
 }
 
+function createBorderSvg(borderConfig) {
+  const svg = createSvgElement("svg", {
+    viewBox: "0 0 120 120",
+    class: "border-ornament-svg",
+    "aria-hidden": "true",
+    focusable: "false",
+  });
+  const motif = BORDER_MOTIFS[borderConfig.motivo];
+  if (!motif) throw new RangeError(`Motivo decorativo desconocido: ${borderConfig.motivo}`);
+
+  motif.forEach(({ tag, attrs }) => {
+    const attributes = Object.fromEntries(Object.entries(attrs).map(([name, value]) => {
+      if (value === "$primary") return [name, borderConfig.primario];
+      if (value === "$accent") return [name, borderConfig.acento];
+      return [name, value];
+    }));
+    svg.append(createSvgElement(tag, attributes));
+  });
+
+  return svg;
+}
+
+function iniciarEfectoParticulas(tipo, contenedor) {
+  const config = PARTICLE_TYPES[tipo];
+  if (!config) throw new RangeError(`Tipo de partículas desconocido: ${tipo}`);
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "card-particle-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  contenedor.append(canvas);
+
+  const context = canvas.getContext("2d");
+  if (!context) {
+    canvas.remove();
+    decorationStatus.textContent = "Este navegador no permite mostrar las partículas.";
+    return () => {};
+  }
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width = 0;
+  let height = 0;
+  let animationFrame = 0;
+  let disposed = false;
+  let particles = [];
+
+  function createParticle() {
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      emoji: config.emojis[Math.floor(Math.random() * config.emojis.length)],
+      size: config.tamanoMin + Math.random() * (config.tamanoMax - config.tamanoMin),
+      speed: config.velocidad * (0.65 + Math.random() * 0.7),
+      phase: Math.random() * Math.PI * 2,
+      sway: config.balanceo * (0.6 + Math.random() * 0.8),
+      breeze: config.brisa * (0.6 + Math.random() * 0.8),
+      rotation: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.025,
+      opacity: 0.55 + Math.random() * 0.4,
+    };
+  }
+
+  function draw(advance) {
+    context.clearRect(0, 0, width, height);
+
+    particles.forEach((particle) => {
+      if (advance) {
+        particle.y += particle.speed;
+        particle.phase += 0.018;
+        particle.x += particle.breeze + Math.sin(particle.phase) * particle.sway;
+        particle.rotation += particle.spin;
+
+        if (particle.y > height + particle.size) {
+          particle.y = -particle.size;
+          particle.x = Math.random() * width;
+        }
+        if (particle.x < -particle.size) particle.x = width + particle.size;
+        if (particle.x > width + particle.size) particle.x = -particle.size;
+      }
+
+      context.save();
+      context.globalAlpha = particle.opacity;
+      context.font = `${particle.size}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.translate(particle.x, particle.y);
+      context.rotate(particle.rotation);
+      context.fillText(particle.emoji, 0, 0);
+      context.restore();
+    });
+  }
+
+  function animate() {
+    if (disposed || !contenedor.isConnected) return;
+    draw(true);
+    if (!reduceMotion) animationFrame = window.requestAnimationFrame(animate);
+  }
+
+  function resize() {
+    const bounds = contenedor.getBoundingClientRect();
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    width = bounds.width;
+    height = bounds.height;
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    if (width > 0 && height > 0 && particles.length === 0) {
+      particles = Array.from({ length: config.cantidad }, createParticle);
+      draw(false);
+      if (!reduceMotion && !animationFrame) animationFrame = window.requestAnimationFrame(animate);
+    } else if (reduceMotion) {
+      draw(false);
+    }
+  }
+
+  const resizeObserver = typeof ResizeObserver === "function"
+    ? new ResizeObserver(resize)
+    : null;
+  if (resizeObserver) {
+    resizeObserver.observe(contenedor);
+  } else {
+    window.addEventListener("resize", resize);
+  }
+
+  resize();
+
+  return () => {
+    disposed = true;
+    if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    if (resizeObserver) {
+      resizeObserver.disconnect();
+    } else {
+      window.removeEventListener("resize", resize);
+    }
+    canvas.remove();
+  };
+}
+
 class CardBuilder {
   constructor(categoryId = null) {
     this.categoryId = null;
     this.decorations = [];
-    this.particles = [];
-    this.animationFrame = 0;
-    this.context = ambientCanvas.getContext("2d");
-    this.handleResize = () => this.resizeCanvas();
+    this.stopParticleEffect = null;
 
-    window.addEventListener("resize", this.handleResize);
     card.addEventListener("dragover", (event) => event.preventDefault());
     card.addEventListener("drop", (event) => this.handleDrop(event));
     clearDecorationsButton.addEventListener("click", () => this.clearDecorations());
-    this.resizeCanvas();
     if (categoryId) this.setCategory(categoryId);
   }
 
@@ -366,13 +572,40 @@ class CardBuilder {
       throw new RangeError(`Categoría desconocida: ${categoryId}`);
     }
 
+    if (this.stopParticleEffect) this.stopParticleEffect();
     this.categoryId = categoryId;
     this.decorations = [];
     const category = CATEGORIES[categoryId];
     this.applyTheme(selectedBackground);
+    this.renderBorder(category.bordeDecorativo);
+    this.renderCenterpiece(category.elementoCentral);
     this.renderPalette(category.decorations);
     this.renderDecorations();
-    this.setEffect(category.effect);
+    this.stopParticleEffect = iniciarEfectoParticulas(category.efectoParticulas, card);
+  }
+
+  renderBorder(borderConfig) {
+    card.querySelectorAll(".card-border-ornament").forEach((element) => element.remove());
+
+    ["top-left", "top-right", "bottom-left", "bottom-right"].forEach((corner) => {
+      const ornament = document.createElement("span");
+      ornament.className = `card-border-ornament border-${corner}`;
+      ornament.append(createBorderSvg(borderConfig));
+      card.append(ornament);
+    });
+  }
+
+  renderCenterpiece(centrepiece) {
+    if (!["ramo", "icono"].includes(centrepiece.tipo)) {
+      throw new RangeError(`Elemento central desconocido: ${centrepiece.tipo}`);
+    }
+
+    const usesBouquet = centrepiece.tipo === "ramo";
+    flowerOptions.hidden = !usesBouquet;
+    bouquet.hidden = !usesBouquet;
+    flowerCaption.hidden = !usesBouquet;
+    categoryEmblem.hidden = usesBouquet;
+    categoryEmblem.textContent = usesBouquet ? "" : centrepiece.emoji;
   }
 
   applyTheme(backgroundId) {
@@ -524,7 +757,9 @@ class CardBuilder {
   clear() {
     this.decorations = [];
     this.renderDecorations();
-    this.setEffect(null);
+    card.querySelectorAll(".card-border-ornament").forEach((element) => element.remove());
+    if (this.stopParticleEffect) this.stopParticleEffect();
+    this.stopParticleEffect = null;
   }
 
   getDecorations() {
@@ -535,103 +770,6 @@ class CardBuilder {
     return Math.max(0.06, Math.min(0.94, value));
   }
 
-  resizeCanvas() {
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    ambientCanvas.width = Math.round(window.innerWidth * pixelRatio);
-    ambientCanvas.height = Math.round(window.innerHeight * pixelRatio);
-    this.width = window.innerWidth;
-    this.height = window.innerHeight;
-    if (this.context) this.context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-  }
-
-  setEffect(effect) {
-    if (this.animationFrame) window.cancelAnimationFrame(this.animationFrame);
-    this.animationFrame = 0;
-    this.particles = [];
-
-    if (this.context) this.context.clearRect(0, 0, this.width, this.height);
-    if (!effect) return;
-    if (!this.context) {
-      decorationStatus.textContent = "El navegador no pudo iniciar el efecto ambiental.";
-      return;
-    }
-
-    this.effect = effect;
-    this.particles = Array.from({ length: effect.count }, () => this.createParticle());
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    this.drawParticles(false);
-    if (!reduceMotion) this.animationFrame = window.requestAnimationFrame(() => this.animate());
-  }
-
-  createParticle() {
-    return {
-      x: Math.random() * this.width,
-      y: Math.random() * this.height,
-      size: 3 + Math.random() * 8,
-      speed: this.effect.speed * (0.55 + Math.random()),
-      drift: Math.random() * 0.7 - 0.35,
-      rotation: Math.random() * Math.PI * 2,
-      spin: Math.random() * 0.04 - 0.02,
-      color: this.effect.colors[Math.floor(Math.random() * this.effect.colors.length)],
-      opacity: 0.35 + Math.random() * 0.55,
-    };
-  }
-
-  animate() {
-    this.drawParticles(true);
-    this.animationFrame = window.requestAnimationFrame(() => this.animate());
-  }
-
-  drawParticles(advance) {
-    const context = this.context;
-    context.clearRect(0, 0, this.width, this.height);
-
-    this.particles.forEach((particle) => {
-      if (advance) {
-        particle.y += particle.speed;
-        particle.x += particle.drift + Math.sin(particle.rotation) * 0.25;
-        particle.rotation += particle.spin;
-        if (particle.y > this.height + particle.size) {
-          particle.y = -particle.size;
-          particle.x = Math.random() * this.width;
-        }
-        if (particle.x < -particle.size) particle.x = this.width + particle.size;
-        if (particle.x > this.width + particle.size) particle.x = -particle.size;
-      }
-
-      context.save();
-      context.globalAlpha = particle.opacity;
-      context.fillStyle = particle.color;
-      context.translate(particle.x, particle.y);
-      context.rotate(particle.rotation);
-
-      if (this.effect.type === "confetti") {
-        context.fillRect(-particle.size / 2, -particle.size, particle.size, particle.size * 1.8);
-      } else if (this.effect.type === "hearts") {
-        context.font = `${particle.size * 2}px Georgia, serif`;
-        context.fillText("♥", -particle.size, particle.size / 2);
-      } else if (this.effect.type === "petals") {
-        context.beginPath();
-        context.ellipse(0, 0, particle.size * 0.55, particle.size, 0, 0, Math.PI * 2);
-        context.fill();
-      } else if (this.effect.type === "sparkles") {
-        context.font = `${particle.size * 1.6}px Georgia, serif`;
-        context.fillText("✦", -particle.size / 2, particle.size / 2);
-      } else if (this.effect.type === "bubbles") {
-        context.beginPath();
-        context.arc(0, 0, particle.size, 0, Math.PI * 2);
-        context.strokeStyle = particle.color;
-        context.lineWidth = 1.5;
-        context.stroke();
-      } else {
-        context.beginPath();
-        context.arc(0, 0, particle.size * 0.45, 0, Math.PI * 2);
-        context.fill();
-      }
-
-      context.restore();
-    });
-  }
 }
 
 function createSvgElement(tagName, attributes) {
@@ -873,7 +1011,7 @@ function updatePreview() {
   recipientPreview.textContent = inputValue(recipientInput, defaults.recipient);
   messagePreview.textContent = inputValue(messageInput, "Con todo mi cariño.");
   senderPreview.textContent = inputValue(senderInput, defaults.sender);
-  card.className = `gift-card theme-${selectedBackground}`;
+  card.className = "gift-card";
   if (cardBuilder) cardBuilder.applyTheme(selectedBackground);
 }
 
@@ -956,8 +1094,14 @@ function createGiftDocument() {
     if (!sticker) return "";
     return `<span class="sticker" style="left:${decoration.x * 100}%;top:${decoration.y * 100}%">${escapeHtml(sticker.emoji)}</span>`;
   }).join("");
+  const borderMarkup = ["top-left", "top-right", "bottom-left", "bottom-right"].map((corner) =>
+    `<span class="card-border-ornament border-${corner}">${new XMLSerializer().serializeToString(createBorderSvg(category.bordeDecorativo))}</span>`
+  ).join("");
   const bouquetLabel = `Ramo personalizado de ${selectedFlowers.length} flores`;
   const flowerDescription = `Un ramo personalizado · ${selectedFlowers.length} flores`;
+  const centerpieceMarkup = category.elementoCentral.tipo === "ramo"
+    ? `<div class="bouquet" aria-label="${bouquetLabel}">${flowers}</div><p class="caption">${flowerDescription}</p>`
+    : `<div class="category-emblem" aria-hidden="true">${escapeHtml(category.elementoCentral.emoji)}</div>`;
 
   return `<!DOCTYPE html>
 <html lang="es">
@@ -970,13 +1114,14 @@ function createGiftDocument() {
     * { box-sizing: border-box; }
     body { min-height: 100vh; display: grid; place-items: center; margin: 0; padding: 24px; background: #f7f4ed; color: #354b3c; font-family: Georgia, serif; }
     main { --card-primary: ${theme.primary}; --card-bg: ${background}; --card-accent: ${theme.accent}; --card-font: ${theme.font}; --card-radius: ${theme.radius}; --card-space: ${theme.spacing}; --card-border-color: ${theme.borderColor}; --card-border-style: ${theme.border}; --card-border-width: ${theme.borderWidth}; position: relative; width: min(100%, 520px); min-height: 460px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: var(--card-space); border: var(--card-border-width) var(--card-border-style) var(--card-border-color); border-radius: var(--card-radius); background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.6), transparent 60%), var(--card-bg); box-shadow: 0 16px 45px rgba(58,65,48,.15); color: var(--card-primary); font-family: var(--card-font); text-align: center; }
-    .content { position: relative; z-index: 1; width: 100%; margin: auto; }
+    .content { position: relative; z-index: 3; width: 100%; margin: auto; }
     .kicker { color: var(--card-accent); font: 700 11px var(--card-font); letter-spacing: .2em; }
+    .category-emblem { display: grid; min-height: 146px; place-items: center; color: var(--card-accent); font: 64px sans-serif; }
     .bouquet { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 3px; margin: 24px auto 8px; }
     .bouquet-bloom { display: grid; width: 68px; height: 68px; place-items: center; }
     .flower-illustration { display: block; width: 100%; height: 100%; overflow: visible; }
     .caption { color: var(--card-primary); font-style: italic; }
-    .rule { margin: 28px 0 21px; color: var(--card-accent); }
+    .rule { height: 1px; margin: 28px 0 21px; background: var(--card-accent); opacity: .45; }
     .for { margin: 0 0 7px; color: var(--card-primary); font-size: 13px; }
     h1 { margin: 0; color: var(--card-primary); font-size: clamp(30px, 8vw, 42px); overflow-wrap: anywhere; }
     .message { margin: 18px auto 25px; color: var(--card-primary); font-size: 19px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; }
@@ -985,16 +1130,20 @@ function createGiftDocument() {
     .signoff { margin: 0 0 5px; color: var(--card-primary); font-size: 13px; }
     .sender { margin: 0; color: var(--card-accent); font-size: 22px; font-style: italic; overflow-wrap: anywhere; }
     .heart { margin: 14px 0 0; color: var(--card-accent); font-size: 22px; }
-    .sticker { position: absolute; z-index: 2; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(255,255,255,.58); box-shadow: 0 3px 10px rgba(50,55,45,.14); font: 28px sans-serif; transform: translate(-50%,-50%); }
+    .sticker { position: absolute; z-index: 4; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(255,255,255,.58); box-shadow: 0 3px 10px rgba(50,55,45,.14); font: 28px sans-serif; transform: translate(-50%,-50%); }
+    .card-border-ornament { position: absolute; z-index: 2; top: 0; left: 0; width: clamp(72px, 23%, 116px); aspect-ratio: 1; pointer-events: none; }
+    .border-ornament-svg { display: block; width: 100%; height: 100%; }
+    .border-top-right { right: 0; left: auto; transform: scaleX(-1); }
+    .border-bottom-left { top: auto; bottom: 0; transform: scaleY(-1); }
+    .border-bottom-right { top: auto; right: 0; bottom: 0; left: auto; transform: scale(-1); }
   </style>
 </head>
 <body>
   <main style="${themeStyles}">
     <div class="content">
       <p class="kicker">${occasion}</p>
-      <div class="bouquet" aria-label="${bouquetLabel}">${flowers}</div>
-      <p class="caption">${flowerDescription}</p>
-      <p class="rule">──────── ✿ ────────</p>
+      ${centerpieceMarkup}
+      <div class="rule" aria-hidden="true"></div>
       <p class="for">Para</p>
       <h1>${recipient}</h1>
       <p class="message">${message}</p>
@@ -1004,6 +1153,7 @@ function createGiftDocument() {
       <p class="heart">♡</p>
     </div>
     ${decorations}
+    ${borderMarkup}
   </main>
 </body>
 </html>`;

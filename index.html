@@ -10,10 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
-  <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
   <main class="app-shell">
     <header class="site-header">
       <a class="brand" href="./" aria-label="Florece, inicio">
@@ -65,7 +64,7 @@
 
         <section class="wizard-step" data-step-panel="1" aria-labelledby="step-one-title">
           <h3 class="wizard-title" id="step-one-title" tabindex="-1">Diseña tu carta</h3>
-          <fieldset class="control-group flower-options">
+          <fieldset class="control-group flower-options" id="flower-options">
             <legend>Elige de 3 a 10 flores</legend>
             <div class="flower-picker-heading">
               <span>Selecciona tus favoritas para armar el ramo</span>
@@ -156,15 +155,14 @@
           <p class="decoration-status" id="decoration-status" role="status" aria-live="polite"></p>
         </section>
 
-        <article class="gift-card theme-crema" id="gift-card" aria-label="Vista previa de tu carta">
-          <span class="card-sparkle sparkle-one" aria-hidden="true">✳</span>
-          <span class="card-sparkle sparkle-two" aria-hidden="true">✧</span>
+        <article class="gift-card" id="gift-card" aria-label="Vista previa de tu carta">
           <div class="card-content">
             <p class="card-kicker" id="preview-category">UN DETALLE PARA TI</p>
+            <div class="category-emblem" id="category-emblem" aria-hidden="true" hidden></div>
             <div class="bouquet" id="bouquet" aria-label="Ramo personalizado"></div>
             <p class="flower-caption" id="flower-caption">Un ramo hecho con cariño</p>
             <div class="memory-photos" id="memory-photos" aria-label="Fotos para la tarjeta" hidden></div>
-            <div class="card-divider"><span>✿</span></div>
+            <div class="card-divider" aria-hidden="true"></div>
             <p class="card-to">Para <span id="preview-recipient">Papá</span></p>
             <p class="card-message" id="preview-message">Gracias por estar siempre ahí. Te quiero mucho.</p>
             <p class="card-signoff">Con cariño,</p>
