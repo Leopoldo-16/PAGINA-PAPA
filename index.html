@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f4ed">
-  <meta name="description" content="Crea una tarjeta con flores y mucho cariño para papá.">
-  <title>Un ramo para papá</title>
+  <meta name="description" content="Crea una carta especial para esa persona que quieres.">
+  <title>Una carta para alguien especial</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <body>
   <main class="app-shell">
     <header class="site-header">
-      <a class="brand" href="./" aria-label="Un ramo para papá, inicio">
+      <a class="brand" href="./" aria-label="Florece, inicio">
         <span class="brand-mark" aria-hidden="true">✿</span>
         <span>florece</span>
       </a>
@@ -23,29 +23,47 @@
     </header>
 
     <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow"><span aria-hidden="true">✳</span> Un regalo con mucho corazón</p>
-      <h1 id="page-title">Un ramo para <em>papá.</em></h1>
-      <p class="intro-copy">Elige sus flores favoritas, ponle tu toque y regálale un momento bonito.</p>
+      <p class="eyebrow"><span aria-hidden="true">✳</span> Un detalle hecho con el corazón</p>
+      <h1 id="page-title">Una carta para <em>alguien especial.</em></h1>
+      <p class="intro-copy">Elige la ocasión y crea un mensaje bonito para esa persona que quieres.</p>
     </section>
 
-    <div class="creator-layout">
+    <section class="category-picker" id="category-picker" aria-labelledby="category-title">
+      <div class="category-heading">
+        <p class="step-label">ELIGE UNA CATEGORÍA</p>
+        <h2 id="category-title">¿Qué quieres celebrar?</h2>
+        <p>Te daremos una idea para empezar; después podrás escribirlo todo a tu manera.</p>
+      </div>
+      <div class="category-grid">
+        <button class="category-card" type="button" data-category="navidad"><span aria-hidden="true">🎄</span><strong>Navidad</strong><small>Un deseo lleno de cariño</small></button>
+        <button class="category-card" type="button" data-category="cumpleanos"><span aria-hidden="true">🎂</span><strong>Cumpleaños</strong><small>Un día para celebrar</small></button>
+        <button class="category-card" type="button" data-category="amor"><span aria-hidden="true">💌</span><strong>Amor</strong><small>Para tu novia o alguien especial</small></button>
+        <button class="category-card" type="button" data-category="mama"><span aria-hidden="true">🌷</span><strong>Para mamá</strong><small>Un gracias desde el corazón</small></button>
+        <button class="category-card" type="button" data-category="papa"><span aria-hidden="true">🌻</span><strong>Para papá</strong><small>Un detalle que alegra el día</small></button>
+        <button class="category-card" type="button" data-category="amistad"><span aria-hidden="true">🤝</span><strong>Amistad</strong><small>Para esa persona incondicional</small></button>
+        <button class="category-card" type="button" data-category="agradecimiento"><span aria-hidden="true">💛</span><strong>Agradecimiento</strong><small>Porque hay mucho que agradecer</small></button>
+        <button class="category-card" type="button" data-category="porque-si"><span aria-hidden="true">💐</span><strong>Porque sí</strong><small>Un regalo sin necesitar motivo</small></button>
+      </div>
+    </section>
+
+    <div class="creator-layout" id="creator-layout" hidden>
       <form class="editor-panel" id="gift-editor">
         <div class="panel-heading">
           <div>
-            <p class="step-label">EN TRES PASOS</p>
-            <h2>Crea tu tarjeta</h2>
+            <p class="step-label" id="selected-category-label">TU CARTA</p>
+            <h2>Crea tu carta</h2>
           </div>
           <span class="step-count" id="step-count">01 <span>/ 03</span></span>
         </div>
 
-        <nav class="wizard-progress" aria-label="Pasos para crear la tarjeta">
+        <nav class="wizard-progress" aria-label="Pasos para crear la carta">
           <button class="wizard-tab is-current" type="button" data-go-step="1" aria-current="step"><span>01</span> Diseña</button>
           <button class="wizard-tab" type="button" data-go-step="2"><span>02</span> Fotos</button>
           <button class="wizard-tab" type="button" data-go-step="3"><span>03</span> Comparte</button>
         </nav>
 
         <section class="wizard-step" data-step-panel="1" aria-labelledby="step-one-title">
-          <h3 class="wizard-title" id="step-one-title" tabindex="-1">Diseña tu regalo</h3>
+          <h3 class="wizard-title" id="step-one-title" tabindex="-1">Diseña tu carta</h3>
           <fieldset class="control-group flower-options">
             <legend>Elige de 3 a 10 flores</legend>
             <div class="flower-picker-heading">
@@ -84,7 +102,7 @@
 
         <section class="wizard-step" data-step-panel="2" aria-labelledby="step-two-title" hidden>
           <h3 class="wizard-title" id="step-two-title" tabindex="-1">Añade un recuerdo</h3>
-          <p class="step-description">Una foto juntos hará que este regalo sea aún más especial. Puedes agregar hasta dos.</p>
+          <p class="step-description">Una foto juntos hará que esta carta sea aún más especial. Puedes agregar hasta dos.</p>
           <label class="photo-picker" for="photo-input">
             <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple>
             <span class="photo-picker-icon" aria-hidden="true">＋</span>
@@ -101,16 +119,16 @@
         </section>
 
         <section class="wizard-step" data-step-panel="3" aria-labelledby="step-three-title" hidden>
-          <h3 class="wizard-title" id="step-three-title" tabindex="-1">Tu regalo está listo</h3>
-          <p class="step-description">Descarga una tarjeta que puedes abrir sin internet. Tus fotos viajan dentro del archivo.</p>
+          <h3 class="wizard-title" id="step-three-title" tabindex="-1">Tu carta está lista</h3>
+          <p class="step-description">Descarga una carta que puedes abrir sin internet. Tus fotos viajan dentro del archivo.</p>
           <div class="share-actions">
             <button class="share-button whatsapp-button" id="share-whatsapp" type="button"><span aria-hidden="true">↗</span> Enviar por WhatsApp</button>
-            <button class="download-button" id="download-gift" type="button"><span aria-hidden="true">↓</span> Descargar tarjeta</button>
+            <button class="download-button" id="download-gift" type="button"><span aria-hidden="true">↓</span> Descargar carta</button>
           </div>
           <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
           <div class="wizard-navigation">
             <button class="back-button" type="button" data-previous-step="2">← Volver a las fotos</button>
-            <button class="reset-button" id="reset-gift" type="reset">Empezar de nuevo</button>
+            <button class="reset-button" id="reset-gift" type="button">Elegir otra categoría</button>
           </div>
         </section>
       </form>
@@ -119,16 +137,16 @@
         <div class="preview-heading">
           <div>
             <p class="step-label">ASÍ SE VERÁ</p>
-            <h2 id="preview-heading">Tu regalo</h2>
+            <h2 id="preview-heading">Tu carta</h2>
           </div>
           <span class="preview-live"><span></span> Vista previa</span>
         </div>
 
-        <article class="gift-card theme-crema" id="gift-card" aria-label="Vista previa de tu tarjeta">
+        <article class="gift-card theme-crema" id="gift-card" aria-label="Vista previa de tu carta">
           <span class="card-sparkle sparkle-one" aria-hidden="true">✳</span>
           <span class="card-sparkle sparkle-two" aria-hidden="true">✧</span>
           <div class="card-content">
-            <p class="card-kicker">UN DETALLE PARA TI</p>
+            <p class="card-kicker" id="preview-category">UN DETALLE PARA TI</p>
             <div class="bouquet" id="bouquet" aria-label="Ramo personalizado"></div>
             <p class="flower-caption" id="flower-caption">Un ramo hecho con cariño</p>
             <div class="memory-photos" id="memory-photos" aria-label="Fotos para la tarjeta" hidden></div>
@@ -146,7 +164,7 @@
     </div>
 
     <footer class="site-footer">
-      <span>Un regalo pequeño, un amor enorme.</span>
+      <span>Una carta pequeña, un cariño enorme.</span>
       <span aria-hidden="true">✿</span>
     </footer>
   </main>

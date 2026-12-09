@@ -28,6 +28,57 @@ const backgroundPresets = {
   bosque: "#dfe7d8",
 };
 
+const categories = {
+  navidad: {
+    label: "FELIZ NAVIDAD",
+    recipient: "Alguien especial",
+    message: "Que esta Navidad te regale momentos bonitos, mucha paz y todo el cariño que mereces.",
+    background: "bosque",
+  },
+  cumpleanos: {
+    label: "FELIZ CUMPLEAÑOS",
+    recipient: "Alguien especial",
+    message: "¡Feliz cumpleaños! Espero que tu día esté lleno de alegría, sorpresas bonitas y mucho cariño.",
+    background: "atardecer",
+  },
+  amor: {
+    label: "CON TODO MI AMOR",
+    recipient: "Mi amor",
+    message: "Gracias por llenar mis días de alegría. Me encanta compartir la vida contigo.",
+    background: "atardecer",
+  },
+  mama: {
+    label: "PARA MAMÁ",
+    recipient: "Mamá",
+    message: "Gracias por tu amor, tu paciencia y por estar siempre. Te quiero con todo mi corazón.",
+    background: "crema",
+  },
+  papa: {
+    label: "PARA PAPÁ",
+    recipient: "Papá",
+    message: "Gracias por estar siempre ahí y por todo lo que haces por mí. Te quiero mucho.",
+    background: "bosque",
+  },
+  amistad: {
+    label: "PARA UN GRAN AMIGO",
+    recipient: "Mi persona favorita",
+    message: "Gracias por tu amistad y por hacer que hasta los días normales sean especiales.",
+    background: "cielo",
+  },
+  agradecimiento: {
+    label: "GRACIAS DE CORAZÓN",
+    recipient: "Alguien especial",
+    message: "Quería darte las gracias por todo lo que haces. Significa mucho para mí.",
+    background: "crema",
+  },
+  "porque-si": {
+    label: "UN DETALLE PARA TI",
+    recipient: "Alguien especial",
+    message: "No hace falta una fecha especial para recordarte lo mucho que te quiero.",
+    background: "atardecer",
+  },
+};
+
 const defaults = {
   flowers: ["rosa-empolvada", "rosa-roja", "girasol"],
   background: "crema",
@@ -48,6 +99,10 @@ const senderInput = document.querySelector("#sender");
 const recipientPreview = document.querySelector("#preview-recipient");
 const messagePreview = document.querySelector("#preview-message");
 const senderPreview = document.querySelector("#preview-sender");
+const categoryPicker = document.querySelector("#category-picker");
+const creatorLayout = document.querySelector("#creator-layout");
+const selectedCategoryLabel = document.querySelector("#selected-category-label");
+const categoryPreview = document.querySelector("#preview-category");
 const photoInput = document.querySelector("#photo-input");
 const photoCount = document.querySelector("#photo-count");
 const photoList = document.querySelector("#photo-list");
@@ -55,17 +110,22 @@ const photoStatus = document.querySelector("#photo-status");
 const memoryPhotos = document.querySelector("#memory-photos");
 const shareStatus = document.querySelector("#share-status");
 const stepCount = document.querySelector("#step-count");
-const editor = document.querySelector("#gift-editor");
 
 let selectedFlowers = defaults.flowers.slice();
 let selectedBackground = defaults.background;
 let selectedPhotos = [];
 let currentStep = 1;
+let selectedCategory = null;
 
 function readGiftFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const requestedFlowers = (params.get("flores") || "").split(",").filter(Boolean);
   const background = params.get("fondo");
+  const requestedCategory = params.get("categoria");
+  const hasPersonalization = ["flores", "fondo", "para", "mensaje", "de"].some((key) => params.has(key));
+  const categoryId = Object.prototype.hasOwnProperty.call(categories, requestedCategory)
+    ? requestedCategory
+    : hasPersonalization ? "papa" : null;
 
   const validFlowers = [...new Set(requestedFlowers)].filter((flower) =>
     Object.prototype.hasOwnProperty.call(flowerPresets, flower)
@@ -73,10 +133,56 @@ function readGiftFromUrl() {
   selectedFlowers = validFlowers.length >= 3 && validFlowers.length <= 10
     ? validFlowers
     : defaults.flowers.slice();
-  selectedBackground = Object.prototype.hasOwnProperty.call(backgroundPresets, background) ? background : defaults.background;
-  recipientInput.value = params.get("para") || defaults.recipient;
-  messageInput.value = params.get("mensaje") || defaults.message;
+  if (categoryId) {
+    applyCategory(categoryId);
+  }
+  selectedBackground = Object.prototype.hasOwnProperty.call(backgroundPresets, background)
+    ? background
+    : categoryId ? categories[categoryId].background : defaults.background;
+  recipientInput.value = params.get("para") || recipientInput.value || defaults.recipient;
+  messageInput.value = params.get("mensaje") || messageInput.value || defaults.message;
   senderInput.value = params.get("de") || defaults.sender;
+  return categoryId;
+}
+
+function applyCategory(categoryId) {
+  selectedCategory = categoryId;
+  const category = categories[categoryId];
+  recipientInput.value = category.recipient;
+  messageInput.value = category.message;
+  senderInput.value = defaults.sender;
+  selectedBackground = category.background;
+  selectedCategoryLabel.textContent = category.label;
+  categoryPreview.textContent = category.label;
+}
+
+function openCategory(categoryId) {
+  applyCategory(categoryId);
+  selectedFlowers = defaults.flowers.slice();
+  selectedPhotos = [];
+  photoInput.value = "";
+  photoStatus.textContent = "";
+  shareStatus.textContent = "";
+  flowerStatus.textContent = "";
+  categoryPicker.hidden = true;
+  creatorLayout.hidden = false;
+  updateSelectedOptions();
+  updatePhotoViews();
+  goToStep(1);
+}
+
+function chooseAnotherCategory() {
+  selectedCategory = null;
+  categoryPicker.hidden = false;
+  creatorLayout.hidden = true;
+  selectedPhotos = [];
+  photoInput.value = "";
+  photoStatus.textContent = "";
+  shareStatus.textContent = "";
+}
+
+function categoryLabel() {
+  return selectedCategory ? categories[selectedCategory].label : "UN DETALLE PARA TI";
 }
 
 function createSvgElement(tagName, attributes) {
@@ -314,6 +420,7 @@ function updatePreview() {
 
   bouquet.setAttribute("aria-label", `Ramo personalizado de ${selectedFlowers.length} flores`);
   flowerCaption.textContent = `Un ramo personalizado · ${selectedFlowers.length} flores`;
+  categoryPreview.textContent = categoryLabel();
   recipientPreview.textContent = inputValue(recipientInput, defaults.recipient);
   messagePreview.textContent = inputValue(messageInput, "Con todo mi cariño.");
   senderPreview.textContent = inputValue(senderInput, defaults.sender);
@@ -374,6 +481,7 @@ function createGiftDocument() {
   const recipient = escapeHtml(inputValue(recipientInput, defaults.recipient));
   const message = escapeHtml(inputValue(messageInput, "Con todo mi cariño."));
   const sender = escapeHtml(inputValue(senderInput, defaults.sender));
+  const occasion = escapeHtml(categoryLabel());
   const flowers = selectedFlowers.map((flowerId) =>
     `<span class="bouquet-bloom">${new XMLSerializer().serializeToString(createFlowerSvg(flowerId))}</span>`
   ).join("");
@@ -389,7 +497,7 @@ function createGiftDocument() {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="${background}">
-  <title>Un regalo para ${recipient}</title>
+  <title>${occasion} para ${recipient}</title>
   <style>
     * { box-sizing: border-box; }
     body { min-height: 100vh; display: grid; place-items: center; margin: 0; padding: 24px; background: #f7f4ed; color: #354b3c; font-family: Georgia, serif; }
@@ -412,7 +520,7 @@ function createGiftDocument() {
 </head>
 <body>
   <main>
-    <p class="kicker">UN DETALLE PARA TI</p>
+    <p class="kicker">${occasion}</p>
     <div class="bouquet" aria-label="${bouquetLabel}">${flowers}</div>
     <p class="caption">${flowerDescription}</p>
     <p class="rule">──────── ✿ ────────</p>
@@ -429,7 +537,7 @@ function createGiftDocument() {
 }
 
 function createGiftFile() {
-  return new File([createGiftDocument()], "regalo-para-papa.html", { type: "text/html" });
+  return new File([createGiftDocument()], "mi-carta-especial.html", { type: "text/html" });
 }
 
 function downloadFile(file) {
@@ -450,6 +558,12 @@ document.querySelectorAll("[data-background]").forEach((button) => {
     updatePreview();
   });
 });
+
+document.querySelectorAll("[data-category]").forEach((button) => {
+  button.addEventListener("click", () => openCategory(button.dataset.category));
+});
+
+document.querySelector("#reset-gift").addEventListener("click", chooseAnotherCategory);
 
 document.querySelectorAll("[data-go-step]").forEach((button) => {
   button.addEventListener("click", () => goToStep(Number(button.dataset.goStep)));
@@ -505,49 +619,37 @@ photoInput.addEventListener("change", async () => {
 
 document.querySelector("#download-gift").addEventListener("click", () => {
   downloadFile(createGiftFile());
-  shareStatus.textContent = "Tu tarjeta se descargó con las fotos incluidas. Ábrela en un navegador.";
+  shareStatus.textContent = "Tu carta se descargó. Ábrela en un navegador.";
 });
 
 document.querySelector("#share-whatsapp").addEventListener("click", async () => {
   const file = createGiftFile();
-  const message = `Te preparé un regalito digital, ${inputValue(recipientInput, defaults.recipient)}. ¡Te lo envío con mucho cariño!`;
+  const message = `Te preparé una carta digital, ${inputValue(recipientInput, defaults.recipient)}. ¡Te la envío con mucho cariño!`;
   shareStatus.textContent = "";
 
   if (typeof navigator.share === "function" && typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: "Un regalo para papá", text: message });
-      shareStatus.textContent = "Se abrió el menú para compartir tu tarjeta con las fotos.";
+      await navigator.share({ files: [file], title: categories[selectedCategory].label, text: message });
+      shareStatus.textContent = "Se abrió el menú para compartir tu carta con las fotos.";
       return;
     } catch (error) {
       if (error.name === "AbortError") return;
-      shareStatus.textContent = "No se pudo abrir la opción para compartir. Puedes descargar la tarjeta.";
+      shareStatus.textContent = "No se pudo abrir la opción para compartir. Puedes descargar la carta.";
       return;
     }
   }
 
   downloadFile(file);
   window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-  shareStatus.textContent = "Tarjeta descargada. Adjunta el archivo regalo-para-papa.html en WhatsApp para incluir las fotos.";
+  shareStatus.textContent = "Carta descargada. Adjunta el archivo mi-carta-especial.html en WhatsApp para incluir las fotos.";
 });
 
-editor.addEventListener("reset", () => {
-  window.setTimeout(() => {
-    selectedFlowers = defaults.flowers.slice();
-    selectedBackground = defaults.background;
-    selectedPhotos = [];
-    photoInput.value = "";
-    photoStatus.textContent = "";
-    flowerStatus.textContent = "";
-    shareStatus.textContent = "";
-    updateSelectedOptions();
-    updatePreview();
-    updatePhotoViews();
-    goToStep(1);
-  }, 0);
-});
-
-readGiftFromUrl();
+const initialCategory = readGiftFromUrl();
 renderFlowerChoices();
 updateSelectedOptions();
 updatePhotoViews();
-goToStep(1);
+if (initialCategory) {
+  categoryPicker.hidden = true;
+  creatorLayout.hidden = false;
+  goToStep(1);
+}
